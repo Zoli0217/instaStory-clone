@@ -18,11 +18,23 @@ function ImageToBase64(file:File): Promise<string>{
     })
 }
 
-const ImageInput = () => {
+type ImageInputProps = {
+    uploadedImage: (base64string:string) => void
+
+}
+
+const ImageInput = ({ uploadedImage }: ImageInputProps) => {
   const [loading, setLoading] = useState<boolean>(false)
 
   const handleUpload = async (e:ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
+
+    if(!file) return
+    setLoading(true)
+    const base64string = await ImageToBase64(file)
+    console.log(base64string)
+    uploadedImage(base64string)
+    setLoading(false)
 
     console.log(file)
   }
