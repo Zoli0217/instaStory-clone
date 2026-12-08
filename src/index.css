@@ -4,10 +4,21 @@
 }
 
 .imageWrapper{
-  img{
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  div>img{
     width: 100px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     object-fit: cover;
+  }
+  .storyThumbnail{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    border-radius: 50%;
+
   }
 }
